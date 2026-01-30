@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nashville March 2026 Itinerary Builder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwindcss.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nashville: {
+                            gold: '#C9A227',
+                            navy: '#002D72',
+                            red: '#CE1141'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap');
+        .font-display { font-family: 'Playfair Display', serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #002D72 0%, #1e3a5f 50%, #2d4a6f 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .checkbox-custom:checked + label { background: #C9A227; border-color: #C9A227; color: white; }
+        .itinerary-item { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body class="font-body bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-12 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="font-display text-4xl md:text-5xl mb-4">Nashville in March 2026</h1>
+            <p class="text-xl text-gray-200 mb-2">🎸 Music City Itinerary Builder</p>
+            <p class="text-gray-300">Select events and activities to build your perfect Nashville trip</p>
+        </div>
+    </header>
+
+    <!-- Filter Tabs -->
+    <div class="sticky top-0 bg-white shadow-md z-40">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex overflow-x-auto py-4 gap-2" id="filterTabs">
+                <button onclick="filterEvents('all')" class="filter-btn px-4 py-2 rounded-full bg-nashville-gold text-white font-medium whitespace-nowrap" data-filter="all">All</button>
+                <button onclick="filterEvents('concert')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium whitespace-nowrap" data-filter="concert">🎵 Concerts</button>
+                <button onclick="filterEvents('sports')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium whitespace-nowrap" data-filter="sports">⚽ Sports</button>
+                <button onclick="filterEvents('attraction')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium whitespace-nowrap" data-filter="attraction">🏛️ Attractions</button>
+                <button onclick="filterEvents('food')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium whitespace-nowrap" data-filter="food">🍗 Food & Drinks</button>
+                <button onclick="filterEvents('tour')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium whitespace-nowrap" data-filter="tour">🚌 Tours</button>
+                <button onclick="filterEvents('nightlife')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium whitespace-nowrap" data-filter="nightlife">🎤 Nightlife</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Events List -->
+            <div class="lg:col-span-2">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Events & Activities</h2>
+                    <span class="text-gray-500" id="eventCount">Loading...</span>
+                </div>
+                <div id="eventsGrid" class="grid md:grid-cols-2 gap-4">
+                    <!-- Events will be populated here -->
+                </div>
+            </div>
+
+            <!-- Itinerary Sidebar -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-2xl shadow-lg p-6 sticky top-24">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold text-gray-800">📋 My Itinerary</h2>
+                        <span id="itineraryCount" class="bg-nashville-gold text-white px-3 py-1 rounded-full text-sm">0 items</span>
+                    </div>
+                    
+                    <div id="itineraryList" class="space-y-3 mb-6 max-h-96 overflow-y-auto">
+                        <p class="text-gray-400 text-center py-8" id="emptyMessage">Click items to add them to your itinerary</p>
+                    </div>
+
+                    <div id="itineraryActions" class="hidden space-y-3">
+                        <button onclick="sortItinerary()" class="w-full py-2 px-4 bg-gray-100 hover:bg-gray-200 rounded-lg text-gray-700 font-medium transition">
+                            📅 Sort by Date
+                        </button>
+                        <button onclick="exportItinerary()" class="w-full py-2 px-4 bg-nashville-navy hover:bg-blue-800 text-white rounded-lg font-medium transition">
+                            📤 Export Itinerary
+                        </button>
+                        <button onclick="clearItinerary()" class="w-full py-2 px-4 bg-red-100 hover:bg-red-200 text-red-700 rounded-lg font-medium transition">
+                            🗑️ Clear All
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 max-h-[80vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">Your Nashville Itinerary</h3>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <div id="exportContent" class="prose prose-sm"></div>
+            <div class="flex gap-3 mt-6">
+                <button onclick="copyToClipboard()" class="flex-1 py-2 px-4 bg-nashville-gold hover:bg-yellow-600 text-white rounded-lg font-medium transition">
+                    📋 Copy to Clipboard
+                </button>
+                <button onclick="downloadItinerary()" class="flex-1 py-2 px-4 bg-nashville-navy hover:bg-blue-800 text-white rounded-lg font-medium transition">
+                    ⬇️ Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Nashville Events Data for March 2026
+        const events = [
+            // CONCERTS
+            { id: 1, name: "HARDY, Mitchell Tenpenny, Jo Dee Messina", date: "2026-03-03", venue: "Ryman Auditorium", category: "concert", description: "The Listening Room 20th Anniversary celebration", price: "$50-150" },
+            { id: 2, name: "Priscilla Block & Friends", date: "2026-03-04", venue: "Ryman Auditorium", category: "concert", description: "Country music showcase", price: "$45-100" },
+            { id: 3, name: "The Wood Brothers", date: "2026-03-05", venue: "Ryman Auditorium", category: "concert", description: "Americana folk rock trio", price: "$40-85" },
+            { id: 4, name: "KC and The Sunshine Band", date: "2026-03-06", venue: "Ryman Auditorium", category: "concert", description: "Disco legends live in concert", price: "$55-120" },
+            { id: 5, name: "Michelle Buteau", date: "2026-03-07", venue: "Ryman Auditorium", category: "concert", description: "Stand-up comedy show", price: "$35-75" },
+            { id: 6, name: "Stardew Valley Symphony", date: "2026-03-14", venue: "Schermerhorn Symphony Center", category: "concert", description: "35-piece orchestra performing beloved video game music", price: "$45-95" },
+            { id: 7, name: "Randy Rogers Band with Cory Morrow", date: "2026-03-21", venue: "Ryman Auditorium", category: "concert", description: "Texas country legends", price: "$40-90" },
+            { id: 8, name: "Herb Alpert & The Tijuana Brass", date: "2026-03-15", venue: "Schermerhorn Symphony Center", category: "concert", description: "Legendary trumpet player and band", price: "$60-150" },
+            { id: 9, name: "Threads: Dolly Parton Symphony Experience", date: "2026-03-20", venue: "Schermerhorn Symphony Center", category: "concert", description: "Multimedia symphony featuring Dolly's biggest hits", price: "$55-125" },
+            { id: 10, name: "ZZ Top", date: "2026-03-22", venue: "Bridgestone Arena", category: "concert", description: "Rock legends with iconic blues riffs", price: "$65-200" },
+
+            // SPORTS
+            { id: 11, name: "Nashville Predators vs Boston Bruins", date: "2026-03-05", venue: "Bridgestone Arena", category: "sports", description: "NHL Hockey", price: "$40-250" },
+            { id: 12, name: "Nashville SC vs Minnesota United FC", date: "2026-03-07", venue: "GEODIS Park", category: "sports", description: "MLS Soccer", price: "$30-150" },
+            { id: 13, name: "Nashville Predators vs Detroit Red Wings", date: "2026-03-02", venue: "Bridgestone Arena", category: "sports", description: "NHL Hockey", price: "$34-200" },
+            { id: 14, name: "SheBelieves Cup: USA vs Argentina", date: "2026-03-01", venue: "GEODIS Park", category: "sports", description: "Women's international soccer", price: "$35-125" },
+            { id: 15, name: "Vanderbilt Commodores Baseball", date: "2026-03-03", venue: "Hawkins Field", category: "sports", description: "College baseball vs Central Arkansas", price: "$15-40" },
+            { id: 16, name: "Nashville Ballet: Swan Lake", date: "2026-03-01", venue: "TPAC", category: "concert", description: "Classical ballet performance", price: "$45-150" },
+
+            // ATTRACTIONS
+            { id: 17, name: "Country Music Hall of Fame", date: "2026-03-01", venue: "222 Rep. John Lewis Way S", category: "attraction", description: "The 'Smithsonian of country music' with extensive memorabilia", price: "$28 adults" },
+            { id: 18, name: "Ryman Auditorium Tour", date: "2026-03-01", venue: "116 5th Ave N", category: "attraction", description: "Self-guided or backstage tour of the 'Mother Church of Country Music'", price: "$30-40" },
+            { id: 19, name: "Johnny Cash Museum", date: "2026-03-01", venue: "119 3rd Ave S", category: "attraction", description: "Memorabilia and artifacts from the Man in Black", price: "$26 adults" },
+            { id: 20, name: "Grand Ole Opry Show", date: "2026-03-07", venue: "Grand Ole Opry House", category: "attraction", description: "Legendary country music radio show since 1925", price: "$50-150" },
+            { id: 21, name: "Belle Meade Historic Site & Winery", date: "2026-03-01", venue: "5025 Harding Pike", category: "attraction", description: "1850s mansion tour plus wine tasting", price: "$25-50" },
+            { id: 22, name: "The Parthenon at Centennial Park", date: "2026-03-01", venue: "Centennial Park", category: "attraction", description: "Full-size replica of the Greek Parthenon", price: "$10 adults" },
+            { id: 23, name: "Tennessee State Museum", date: "2026-03-01", venue: "1000 Rosa L. Parks Blvd", category: "attraction", description: "Free museum covering Tennessee history from prehistoric times", price: "Free" },
+            { id: 24, name: "Frist Art Museum", date: "2026-03-01", venue: "919 Broadway", category: "attraction", description: "Traveling art exhibits in beautiful Art Deco building", price: "$18 adults" },
+            { id: 25, name: "Lane Motor Museum", date: "2026-03-01", venue: "702 Murfreesboro Pike", category: "attraction", description: "Largest European car collection in the US", price: "$15 adults" },
+            { id: 26, name: "Musicians Hall of Fame", date: "2026-03-01", venue: "401 Gay St", category: "attraction", description: "Honors musicians who played on hit recordings", price: "$25 adults" },
+            { id: 27, name: "RCA Studio B Tour", date: "2026-03-01", venue: "Music Row", category: "attraction", description: "Historic recording studio where Elvis recorded", price: "Included with Hall of Fame" },
+
+            // FOOD & DRINKS
+            { id: 28, name: "Hattie B's Hot Chicken", date: "2026-03-01", venue: "Multiple Locations", category: "food", description: "Famous Nashville hot chicken at various spice levels", price: "$15-25" },
+            { id: 29, name: "Prince's Hot Chicken", date: "2026-03-01", venue: "123 Ewing Dr", category: "food", description: "The original Nashville hot chicken since 1945", price: "$12-20" },
+            { id: 30, name: "Big Machine Distillery Tour", date: "2026-03-01", venue: "122 3rd Ave S", category: "food", description: "Distillery tours and tastings downtown", price: "$20-35" },
+            { id: 31, name: "Merchants Restaurant", date: "2026-03-01", venue: "401 Broadway", category: "food", description: "Contemporary American cuisine, famous duck fat tater tots", price: "$30-60" },
+            { id: 32, name: "Assembly Food Hall", date: "2026-03-01", venue: "Fifth + Broadway", category: "food", description: "30+ local eateries under one roof", price: "$15-40" },
+            { id: 33, name: "Arrington Vineyards Day Trip", date: "2026-03-01", venue: "6211 Patton Rd, Arrington", category: "food", description: "Beautiful vineyards 25 miles from Nashville", price: "$15-30 tastings" },
+            { id: 34, name: "Nashville Farmers' Market", date: "2026-03-01", venue: "900 Rosa L. Parks Blvd", category: "food", description: "Local produce, artisan foods, and restaurants", price: "Free entry" },
+
+            // TOURS
+            { id: 35, name: "Old Town Trolley Tour", date: "2026-03-01", venue: "Downtown Nashville", category: "tour", description: "Hop-on hop-off tour with 13 stops including Music Row", price: "$45-55" },
+            { id: 36, name: "Nashville Food Tour", date: "2026-03-01", venue: "Downtown Nashville", category: "tour", description: "Walking tour with 5 restaurant stops", price: "$75-95" },
+            { id: 37, name: "Nashville Pedal Tavern", date: "2026-03-01", venue: "Broadway", category: "tour", description: "BYOB pedal-powered pub crawl on Broadway", price: "$35-50/person" },
+            { id: 38, name: "Double Decker Bus Tour", date: "2026-03-01", venue: "Downtown Nashville", category: "tour", description: "See Nashville landmarks from open-air bus", price: "$40-55" },
+            { id: 39, name: "Segway Tour", date: "2026-03-01", venue: "Downtown Nashville", category: "tour", description: "5-mile tour past major sights", price: "$65-85" },
+            { id: 40, name: "Jack Daniel's Distillery Day Trip", date: "2026-03-01", venue: "Lynchburg, TN", category: "tour", description: "Tour the famous whiskey distillery (1.5 hrs from Nashville)", price: "$20-50" },
+
+            // NIGHTLIFE / HONKY TONKS
+            { id: 41, name: "Tootsie's Orchid Lounge", date: "2026-03-01", venue: "422 Broadway", category: "nightlife", description: "Legendary honky tonk since 1960, 3 floors of live music", price: "Free entry" },
+            { id: 42, name: "Robert's Western World", date: "2026-03-01", venue: "416 Broadway", category: "nightlife", description: "Traditional country music, famous $6 Recession Special", price: "Free entry" },
+            { id: 43, name: "Ole Red (Blake Shelton's)", date: "2026-03-01", venue: "300 Broadway", category: "nightlife", description: "Blake Shelton's 4-story bar with rooftop", price: "Free entry" },
+            { id: 44, name: "Jason Aldean's Kitchen + Rooftop", date: "2026-03-01", venue: "307 Broadway", category: "nightlife", description: "4-story venue with great food and memorabilia", price: "Free entry" },
+            { id: 45, name: "Dierks Bentley's Whiskey Row", date: "2026-03-01", venue: "400 Broadway", category: "nightlife", description: "Nashville's tallest rooftop bar", price: "Free entry" },
+            { id: 46, name: "The Station Inn", date: "2026-03-01", venue: "402 12th Ave S", category: "nightlife", description: "World-famous bluegrass venue", price: "$15-25" },
+            { id: 47, name: "Bluebird Cafe", date: "2026-03-01", venue: "4104 Hillsboro Pike", category: "nightlife", description: "Intimate songwriter performances, reservations required", price: "$10-20" },
+            { id: 48, name: "Honky Tonk Central", date: "2026-03-01", venue: "309 Broadway", category: "nightlife", description: "3 floors of live country music", price: "Free entry" },
+            { id: 49, name: "Chief's on Broadway (Eric Church)", date: "2026-03-01", venue: "200 Broadway", category: "nightlife", description: "6-story venue with dueling pianos and BBQ", price: "Free entry" },
+            { id: 50, name: "The 5 Spot", date: "2026-03-01", venue: "1006 Forrest Ave", category: "nightlife", description: "East Nashville venue, Motown Mondays", price: "$5-15" }
+        ];
+
+        let itinerary = [];
+        let currentFilter = 'all';
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderEvents();
+            loadItinerary();
+        });
+
+        function renderEvents() {
+            const grid = document.getElementById('eventsGrid');
+            const filteredEvents = currentFilter === 'all' 
+                ? events 
+                : events.filter(e => e.category === currentFilter);
+            
+            document.getElementById('eventCount').textContent = `${filteredEvents.length} items`;
+
+            grid.innerHTML = filteredEvents.map(event => {
+                const isSelected = itinerary.some(i => i.id === event.id);
+                const categoryIcons = {
+                    concert: '🎵',
+                    sports: '⚽',
+                    attraction: '🏛️',
+                    food: '🍗',
+                    tour: '🚌',
+                    nightlife: '🎤'
+                };
+                const categoryColors = {
+                    concert: 'bg-purple-100 text-purple-700',
+                    sports: 'bg-green-100 text-green-700',
+                    attraction: 'bg-blue-100 text-blue-700',
+                    food: 'bg-orange-100 text-orange-700',
+                    tour: 'bg-teal-100 text-teal-700',
+                    nightlife: 'bg-pink-100 text-pink-700'
+                };
+
+                return `
+                    <div class="bg-white rounded-xl shadow-sm card-hover cursor-pointer border-2 ${isSelected ? 'border-nashville-gold' : 'border-transparent'}" 
+                         onclick="toggleItem(${event.id})">
+                        <div class="p-5">
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-2xl">${categoryIcons[event.category]}</span>
+                                ${isSelected ? '<span class="text-nashville-gold">✓ Added</span>' : ''}
+                            </div>
+                            <h3 class="font-semibold text-gray-800 mb-2 line-clamp-2">${event.name}</h3>
+                            <p class="text-gray-500 text-sm mb-3 line-clamp-2">${event.description}</p>
+                            <div class="space-y-1 text-sm">
+                                <p class="text-gray-600">📍 ${event.venue}</p>
+                                <p class="text-gray-600">📅 ${formatDate(event.date)}</p>
+                                <p class="font-medium text-nashville-navy">💰 ${event.price}</p>
+                            </div>
+                            <span class="inline-block mt-3 px-3 py-1 rounded-full text-xs font-medium ${categoryColors[event.category]}">
+                                ${event.category.charAt(0).toUpperCase() + event.category.slice(1)}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterEvents(category) {
+            currentFilter = category;
+            
+            // Update button styles
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.remove('bg-gray-200', 'text-gray-700');
+                    btn.classList.add('bg-nashville-gold', 'text-white');
+                } else {
+                    btn.classList.remove('bg-nashville-gold', 'text-white');
+                    btn.classList.add('bg-gray-200', 'text-gray-700');
+                }
+            });
+            
+            renderEvents();
+        }
+
+        function toggleItem(id) {
+            const event = events.find(e => e.id === id);
+            const existingIndex = itinerary.findIndex(i => i.id === id);
+            
+            if (existingIndex > -1) {
+                itinerary.splice(existingIndex, 1);
+            } else {
+                itinerary.push(event);
+            }
+            
+            saveItinerary();
+            renderEvents();
+            renderItinerary();
+        }
+
+        function renderItinerary() {
+            const list = document.getElementById('itineraryList');
+            const countBadge = document.getElementById('itineraryCount');
+            const emptyMessage = document.getElementById('emptyMessage');
+            const actions = document.getElementById('itineraryActions');
+            
+            countBadge.textContent = `${itinerary.length} items`;
+            
+            if (itinerary.length === 0) {
+                emptyMessage.classList.remove('hidden');
+                actions.classList.add('hidden');
+                list.innerHTML = '<p class="text-gray-400 text-center py-8" id="emptyMessage">Click items to add them to your itinerary</p>';
+                return;
+            }
+            
+            actions.classList.remove('hidden');
+            
+            list.innerHTML = itinerary.map(item => `
+                <div class="itinerary-item flex items-center gap-3 p-3 bg-gray-50 rounded-lg group">
+                    <div class="flex-1 min-w-0">
+                        <p class="font-medium text-gray-800 text-sm truncate">${item.name}</p>
+                        <p class="text-xs text-gray-500">${formatDate(item.date)}</p>
+                    </div>
+                    <button onclick="event.stopPropagation(); toggleItem(${item.id})" 
+                            class="opacity-0 group-hover:opacity-100 text-red-500 hover:text-red-700 transition p-1">
+                        ✕
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function sortItinerary() {
+            itinerary.sort((a, b) => new Date(a.date) - new Date(b.date));
+            saveItinerary();
+            renderItinerary();
+        }
+
+        function clearItinerary() {
+            if (confirm('Are you sure you want to clear your itinerary?')) {
+                itinerary = [];
+                saveItinerary();
+                renderEvents();
+                renderItinerary();
+            }
+        }
+
+        function exportItinerary() {
+            const modal = document.getElementById('exportModal');
+            const content = document.getElementById('exportContent');
+            
+            const sortedItinerary = [...itinerary].sort((a, b) => new Date(a.date) - new Date(b.date));
+            
+            // Group by date
+            const grouped = sortedItinerary.reduce((acc, item) => {
+                const date = item.date;
+                if (!acc[date]) acc[date] = [];
+                acc[date].push(item);
+                return acc;
+            }, {});
+            
+            let html = '<div class="space-y-4">';
+            html += '<h4 class="font-bold text-lg text-nashville-navy">🎸 Nashville Trip - March 2026</h4>';
+            
+            Object.entries(grouped).forEach(([date, items]) => {
+                html += `<div class="border-l-4 border-nashville-gold pl-4">`;
+                html += `<h5 class="font-semibold text-gray-800">${formatDateFull(date)}</h5>`;
+                html += '<ul class="mt-2 space-y-2">';
+                items.forEach(item => {
+                    html += `<li class="text-sm">
+                        <span class="font-medium">${item.name}</span><br>
+                        <span class="text-gray-500">📍 ${item.venue} • 💰 ${item.price}</span>
+                    </li>`;
+                });
+                html += '</ul></div>';
+            });
+            
+            html += '</div>';
+            content.innerHTML = html;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('exportModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyToClipboard() {
+            const sortedItinerary = [...itinerary].sort((a, b) => new Date(a.date) - new Date(b.date));
+            let text = '🎸 NASHVILLE TRIP - MARCH 2026\n\n';
+            
+            const grouped = sortedItinerary.reduce((acc, item) => {
+                const date = item.date;
+                if (!acc[date]) acc[date] = [];
+                acc[date].push(item);
+                return acc;
+            }, {});
+            
+            Object.entries(grouped).forEach(([date, items]) => {
+                text += `📅 ${formatDateFull(date)}\n`;
+                items.forEach(item => {
+                    text += `  • ${item.name}\n`;
+                    text += `    📍 ${item.venue} | 💰 ${item.price}\n`;
+                });
+                text += '\n';
+            });
+            
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Itinerary copied to clipboard!');
+            });
+        }
+
+        function downloadItinerary() {
+            const sortedItinerary = [...itinerary].sort((a, b) => new Date(a.date) - new Date(b.date));
+            let text = '🎸 NASHVILLE TRIP - MARCH 2026\n';
+            text += '================================\n\n';
+            
+            const grouped = sortedItinerary.reduce((acc, item) => {
+                const date = item.date;
+                if (!acc[date]) acc[date] = [];
+                acc[date].push(item);
+                return acc;
+            }, {});
+            
+            Object.entries(grouped).forEach(([date, items]) => {
+                text += `📅 ${formatDateFull(date)}\n`;
+                text += '-'.repeat(30) + '\n';
+                items.forEach(item => {
+                    text += `\n${item.name}\n`;
+                    text += `  📍 Venue: ${item.venue}\n`;
+                    text += `  💰 Price: ${item.price}\n`;
+                    text += `  📝 ${item.description}\n`;
+                });
+                text += '\n\n';
+            });
+            
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'nashville-itinerary-march-2026.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr + 'T00:00:00');
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        }
+
+        function formatDateFull(dateStr) {
+            const date = new Date(dateStr + 'T00:00:00');
+            return date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+        }
+
+        function saveItinerary() {
+            localStorage.setItem('nashville-itinerary', JSON.stringify(itinerary));
+        }
+
+        function loadItinerary() {
+            const saved = localStorage.getItem('nashville-itinerary');
+            if (saved) {
+                itinerary = JSON.parse(saved);
+                renderItinerary();
+            }
+        }
+
+        // Close modal on outside click
+        document.getElementById('exportModal').addEventListener('click', (e) => {
+            if (e.target.id === 'exportModal') closeModal();
+        });
+    </script>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="mb-2">🎸 Nashville Itinerary Builder - March 2026</p>
+            <p class="text-sm text-gray-500">Events and prices are subject to change. Verify details before booking.</p>
+        </div>
+    </footer>
+</body>
+</html>
