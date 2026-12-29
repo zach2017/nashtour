@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nashville March 2026 Itinerary Builder</title>
+    <title>Nashville December 29, 2026 Itinerary Builder</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwindcss.config = {
@@ -36,9 +36,9 @@
     <!-- Header -->
     <header class="gradient-bg text-white py-12 px-4">
         <div class="max-w-6xl mx-auto text-center">
-            <h1 class="font-display text-4xl md:text-5xl mb-4">Nashville in March 2026</h1>
-            <p class="text-xl text-gray-200 mb-2">🎸 Music City Itinerary Builder</p>
-            <p class="text-gray-300">Select events and activities to build your perfect Nashville trip</p>
+            <h1 class="font-display text-4xl md:text-5xl mb-4">Nashville on December 29, 2026</h1>
+            <p class="text-xl text-gray-200 mb-2">🎸 Music City Day Planner</p>
+            <p class="text-gray-300">Tuesday, Dec 29 — Select events and activities to build your perfect Nashville day</p>
         </div>
     </header>
 
@@ -53,6 +53,8 @@
                 <button onclick="filterEvents('food')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium whitespace-nowrap" data-filter="food">🍗 Food & Drinks</button>
                 <button onclick="filterEvents('tour')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium whitespace-nowrap" data-filter="tour">🚌 Tours</button>
                 <button onclick="filterEvents('nightlife')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium whitespace-nowrap" data-filter="nightlife">🎤 Nightlife</button>
+                <button onclick="filterEvents('holiday')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium whitespace-nowrap" data-filter="holiday">🎄 Holiday</button>
+                <button onclick="filterEvents('family')" class="filter-btn px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium whitespace-nowrap" data-filter="family">👨‍👩‍👧‍👦 Family & Kids</button>
             </div>
         </div>
     </div>
@@ -121,69 +123,70 @@
     </div>
 
     <script>
-        // Nashville Events Data for March 2026
+        // Nashville Events Data for December 29, 2026 (Tuesday)
         const events = [
-            // CONCERTS
-            { id: 1, name: "HARDY, Mitchell Tenpenny, Jo Dee Messina", date: "2026-03-03", venue: "Ryman Auditorium", category: "concert", description: "The Listening Room 20th Anniversary celebration", price: "$50-150" },
-            { id: 2, name: "Priscilla Block & Friends", date: "2026-03-04", venue: "Ryman Auditorium", category: "concert", description: "Country music showcase", price: "$45-100" },
-            { id: 3, name: "The Wood Brothers", date: "2026-03-05", venue: "Ryman Auditorium", category: "concert", description: "Americana folk rock trio", price: "$40-85" },
-            { id: 4, name: "KC and The Sunshine Band", date: "2026-03-06", venue: "Ryman Auditorium", category: "concert", description: "Disco legends live in concert", price: "$55-120" },
-            { id: 5, name: "Michelle Buteau", date: "2026-03-07", venue: "Ryman Auditorium", category: "concert", description: "Stand-up comedy show", price: "$35-75" },
-            { id: 6, name: "Stardew Valley Symphony", date: "2026-03-14", venue: "Schermerhorn Symphony Center", category: "concert", description: "35-piece orchestra performing beloved video game music", price: "$45-95" },
-            { id: 7, name: "Randy Rogers Band with Cory Morrow", date: "2026-03-21", venue: "Ryman Auditorium", category: "concert", description: "Texas country legends", price: "$40-90" },
-            { id: 8, name: "Herb Alpert & The Tijuana Brass", date: "2026-03-15", venue: "Schermerhorn Symphony Center", category: "concert", description: "Legendary trumpet player and band", price: "$60-150" },
-            { id: 9, name: "Threads: Dolly Parton Symphony Experience", date: "2026-03-20", venue: "Schermerhorn Symphony Center", category: "concert", description: "Multimedia symphony featuring Dolly's biggest hits", price: "$55-125" },
-            { id: 10, name: "ZZ Top", date: "2026-03-22", venue: "Bridgestone Arena", category: "concert", description: "Rock legends with iconic blues riffs", price: "$65-200" },
+            // CONCERTS / SHOWS
+            { id: 1, name: "Toy Factory Project", date: "2026-12-29", venue: "Ryman Auditorium", category: "concert", description: "All-star Southern rock tribute to Toy Caldwell featuring Marcus King, Charlie Starr, Oteil Burbridge, Sam Bush & more", price: "$130-250" },
+            { id: 2, name: "Doobie Powell", date: "2026-12-29", venue: "The Lounge at City Winery", category: "concert", description: "Jazz/blues performance", price: "$60-100" },
+            { id: 3, name: "In The Round (Ava Paige & Friends)", date: "2026-12-29", venue: "Bluebird Cafe", category: "concert", description: "Intimate songwriter round featuring Ava Paige, Ryan Larkins, Matt Warren & Cole Taylor", price: "$15-25" },
+            { id: 4, name: "New Faces Night", date: "2026-12-29", venue: "The Basement", category: "concert", description: "Free showcase of emerging Nashville talent", price: "Free" },
+            { id: 5, name: "Body Bags with Joseph Scott Morgan", date: "2026-12-29", venue: "City Winery", category: "concert", description: "Live forensic true crime storytelling", price: "$50-80" },
+            { id: 6, name: "Zanies Comedy Allstars: Holiday Showcase", date: "2026-12-29", venue: "Zanies Comedy Club", category: "concert", description: "Holiday-themed stand-up comedy", price: "$30-60" },
 
             // SPORTS
-            { id: 11, name: "Nashville Predators vs Boston Bruins", date: "2026-03-05", venue: "Bridgestone Arena", category: "sports", description: "NHL Hockey", price: "$40-250" },
-            { id: 12, name: "Nashville SC vs Minnesota United FC", date: "2026-03-07", venue: "GEODIS Park", category: "sports", description: "MLS Soccer", price: "$30-150" },
-            { id: 13, name: "Nashville Predators vs Detroit Red Wings", date: "2026-03-02", venue: "Bridgestone Arena", category: "sports", description: "NHL Hockey", price: "$34-200" },
-            { id: 14, name: "SheBelieves Cup: USA vs Argentina", date: "2026-03-01", venue: "GEODIS Park", category: "sports", description: "Women's international soccer", price: "$35-125" },
-            { id: 15, name: "Vanderbilt Commodores Baseball", date: "2026-03-03", venue: "Hawkins Field", category: "sports", description: "College baseball vs Central Arkansas", price: "$15-40" },
-            { id: 16, name: "Nashville Ballet: Swan Lake", date: "2026-03-01", venue: "TPAC", category: "concert", description: "Classical ballet performance", price: "$45-150" },
+            { id: 7, name: "WWE Holiday Live Tour", date: "2026-12-29", venue: "Bridgestone Arena", category: "sports", description: "Triple main event featuring Cody Rhodes, CM Punk, Kevin Owens, Sami Zayn & more. First Nashville stop in 8 years", price: "$50-300" },
+            { id: 8, name: "Belmont Bruins vs Northern Iowa Panthers", date: "2026-12-29", venue: "Curb Event Center", category: "sports", description: "College basketball", price: "$25-50" },
+            { id: 9, name: "Vanderbilt Commodores vs Alcorn State Braves", date: "2026-12-29", venue: "Memorial Gymnasium", category: "sports", description: "College basketball", price: "$15-70" },
 
-            // ATTRACTIONS
-            { id: 17, name: "Country Music Hall of Fame", date: "2026-03-01", venue: "222 Rep. John Lewis Way S", category: "attraction", description: "The 'Smithsonian of country music' with extensive memorabilia", price: "$28 adults" },
-            { id: 18, name: "Ryman Auditorium Tour", date: "2026-03-01", venue: "116 5th Ave N", category: "attraction", description: "Self-guided or backstage tour of the 'Mother Church of Country Music'", price: "$30-40" },
-            { id: 19, name: "Johnny Cash Museum", date: "2026-03-01", venue: "119 3rd Ave S", category: "attraction", description: "Memorabilia and artifacts from the Man in Black", price: "$26 adults" },
-            { id: 20, name: "Grand Ole Opry Show", date: "2026-03-07", venue: "Grand Ole Opry House", category: "attraction", description: "Legendary country music radio show since 1925", price: "$50-150" },
-            { id: 21, name: "Belle Meade Historic Site & Winery", date: "2026-03-01", venue: "5025 Harding Pike", category: "attraction", description: "1850s mansion tour plus wine tasting", price: "$25-50" },
-            { id: 22, name: "The Parthenon at Centennial Park", date: "2026-03-01", venue: "Centennial Park", category: "attraction", description: "Full-size replica of the Greek Parthenon", price: "$10 adults" },
-            { id: 23, name: "Tennessee State Museum", date: "2026-03-01", venue: "1000 Rosa L. Parks Blvd", category: "attraction", description: "Free museum covering Tennessee history from prehistoric times", price: "Free" },
-            { id: 24, name: "Frist Art Museum", date: "2026-03-01", venue: "919 Broadway", category: "attraction", description: "Traveling art exhibits in beautiful Art Deco building", price: "$18 adults" },
-            { id: 25, name: "Lane Motor Museum", date: "2026-03-01", venue: "702 Murfreesboro Pike", category: "attraction", description: "Largest European car collection in the US", price: "$15 adults" },
-            { id: 26, name: "Musicians Hall of Fame", date: "2026-03-01", venue: "401 Gay St", category: "attraction", description: "Honors musicians who played on hit recordings", price: "$25 adults" },
-            { id: 27, name: "RCA Studio B Tour", date: "2026-03-01", venue: "Music Row", category: "attraction", description: "Historic recording studio where Elvis recorded", price: "Included with Hall of Fame" },
+            // HOLIDAY
+            { id: 10, name: "ICE! featuring Home Alone", date: "2026-12-29", venue: "Gaylord Opryland Resort", category: "holiday", description: "Walk through massive ice sculptures of scenes from Home Alone. Parkas provided. Through Jan 2", price: "$40-55" },
+            { id: 11, name: "Pomp, Snow & Cirqueumstance", date: "2026-12-29", venue: "Gaylord Opryland Resort", category: "holiday", description: "Cirque-style holiday show with acrobatics, magic & original music", price: "$40-80" },
+            { id: 12, name: "A Country Christmas at Opryland", date: "2026-12-29", venue: "Gaylord Opryland Resort", category: "holiday", description: "5 million lights, skating, tubing, boat rides & holiday magic throughout the resort", price: "Varies / Free entry areas" },
+
+            // FAMILY & KIDS
+            { id: 41, name: "Glow Wild at Nashville Zoo", date: "2026-12-29", venue: "Nashville Zoo at Grassmere", category: "family", description: "Nightly holiday lights with glowing wildlife displays, 85-ft Christmas tree light show, select animals open late, and optional ice skating. 5–9 PM. Through Jan 3", price: "$27/person (under 2 free)" },
+            { id: 42, name: "Holiday LIGHTS at Cheekwood", date: "2026-12-29", venue: "Cheekwood Estate & Gardens", category: "family", description: "One-mile walking path through more than a million lights (Peppermint Path, Star Field, 28-ft Pixel Pine). Mansion holiday décor, trains, s’mores. 4:30–10 PM. Through Jan 3", price: "$26-32 adult / $20-26 youth" },
+            { id: 43, name: "The Very Hungry Caterpillar Show", date: "2026-12-29", venue: "Nashville Children's Theatre", category: "family", description: "Puppet show bringing Eric Carle’s books to life with larger-than-life puppets. Shows at 10am, 10:30am & 2pm. Recommended ages 3–8", price: "$28-38" },
+            { id: 44, name: "Belle Meade Winter Break Family Days (Penguin Day)", date: "2026-12-29", venue: "Belle Meade Historic Site", category: "family", description: "Hands-on family activities at the Historic Carriage House. Theme: Penguin Day. 10 AM–2 PM", price: "$12-18 (kids 4 & under free)" },
+            { id: 45, name: "Tennessee Safari Park", date: "2026-12-29", venue: "Alamo, TN (about 1 hr from Nashville)", category: "family", description: "Drive-through safari park with exotic animals. Open year-round (check holiday hours). Great for kids who love animals", price: "Varies by vehicle/package" },
+            { id: 46, name: "Ice Skating at Rink Under Broad", date: "2026-12-29", venue: "Nashville Yards (Rink Under Broad)", category: "family", description: "Outdoor ice rink half the size of an NHL rink. Holiday Central area with 40-ft Christmas tree nearby (tree viewing free)", price: "$17-22" },
+            { id: 47, name: "Smashville Ice Rink (at Glow Wild)", date: "2026-12-29", venue: "Nashville Zoo", category: "family", description: "Outdoor ice skating under the lights during Glow Wild. Skate rental included. Add-on to zoo ticket", price: "$10-12 + zoo admission" },
+
+            // ATTRACTIONS (open year-round / ongoing)
+            { id: 13, name: "Country Music Hall of Fame", date: "2026-12-29", venue: "222 Rep. John Lewis Way S", category: "attraction", description: "The 'Smithsonian of country music' with extensive memorabilia", price: "$28 adults" },
+            { id: 14, name: "Ryman Auditorium Tour", date: "2026-12-29", venue: "116 5th Ave N", category: "attraction", description: "Self-guided or backstage tour of the 'Mother Church of Country Music'", price: "$30-40" },
+            { id: 15, name: "Johnny Cash Museum", date: "2026-12-29", venue: "119 3rd Ave S", category: "attraction", description: "Memorabilia and artifacts from the Man in Black", price: "$26 adults" },
+            { id: 16, name: "The Parthenon at Centennial Park", date: "2026-12-29", venue: "Centennial Park", category: "attraction", description: "Full-size replica of the Greek Parthenon", price: "$10 adults" },
+            { id: 17, name: "Tennessee State Museum", date: "2026-12-29", venue: "1000 Rosa L. Parks Blvd", category: "attraction", description: "Free museum covering Tennessee history from prehistoric times", price: "Free" },
+            { id: 18, name: "Frist Art Museum", date: "2026-12-29", venue: "919 Broadway", category: "attraction", description: "Traveling art exhibits in beautiful Art Deco building", price: "$18 adults" },
+            { id: 19, name: "Lane Motor Museum", date: "2026-12-29", venue: "702 Murfreesboro Pike", category: "attraction", description: "Largest European car collection in the US", price: "$15 adults" },
+            { id: 20, name: "Musicians Hall of Fame", date: "2026-12-29", venue: "401 Gay St", category: "attraction", description: "Honors musicians who played on hit recordings", price: "$25 adults" },
+            { id: 21, name: "Belle Meade Historic Site & Winery", date: "2026-12-29", venue: "5025 Harding Pike", category: "attraction", description: "1850s mansion tour plus wine tasting", price: "$25-50" },
 
             // FOOD & DRINKS
-            { id: 28, name: "Hattie B's Hot Chicken", date: "2026-03-01", venue: "Multiple Locations", category: "food", description: "Famous Nashville hot chicken at various spice levels", price: "$15-25" },
-            { id: 29, name: "Prince's Hot Chicken", date: "2026-03-01", venue: "123 Ewing Dr", category: "food", description: "The original Nashville hot chicken since 1945", price: "$12-20" },
-            { id: 30, name: "Big Machine Distillery Tour", date: "2026-03-01", venue: "122 3rd Ave S", category: "food", description: "Distillery tours and tastings downtown", price: "$20-35" },
-            { id: 31, name: "Merchants Restaurant", date: "2026-03-01", venue: "401 Broadway", category: "food", description: "Contemporary American cuisine, famous duck fat tater tots", price: "$30-60" },
-            { id: 32, name: "Assembly Food Hall", date: "2026-03-01", venue: "Fifth + Broadway", category: "food", description: "30+ local eateries under one roof", price: "$15-40" },
-            { id: 33, name: "Arrington Vineyards Day Trip", date: "2026-03-01", venue: "6211 Patton Rd, Arrington", category: "food", description: "Beautiful vineyards 25 miles from Nashville", price: "$15-30 tastings" },
-            { id: 34, name: "Nashville Farmers' Market", date: "2026-03-01", venue: "900 Rosa L. Parks Blvd", category: "food", description: "Local produce, artisan foods, and restaurants", price: "Free entry" },
+            { id: 22, name: "Hattie B's Hot Chicken", date: "2026-12-29", venue: "Multiple Locations", category: "food", description: "Famous Nashville hot chicken at various spice levels", price: "$15-25" },
+            { id: 23, name: "Prince's Hot Chicken", date: "2026-12-29", venue: "123 Ewing Dr", category: "food", description: "The original Nashville hot chicken since 1945", price: "$12-20" },
+            { id: 24, name: "Assembly Food Hall", date: "2026-12-29", venue: "Fifth + Broadway", category: "food", description: "30+ local eateries under one roof", price: "$15-40" },
+            { id: 25, name: "Merchants Restaurant", date: "2026-12-29", venue: "401 Broadway", category: "food", description: "Contemporary American cuisine, famous duck fat tater tots", price: "$30-60" },
+            { id: 26, name: "Big Machine Distillery Tour", date: "2026-12-29", venue: "122 3rd Ave S", category: "food", description: "Distillery tours and tastings downtown", price: "$20-35" },
+            { id: 27, name: "Nashville Farmers' Market", date: "2026-12-29", venue: "900 Rosa L. Parks Blvd", category: "food", description: "Local produce, artisan foods, and restaurants", price: "Free entry" },
 
             // TOURS
-            { id: 35, name: "Old Town Trolley Tour", date: "2026-03-01", venue: "Downtown Nashville", category: "tour", description: "Hop-on hop-off tour with 13 stops including Music Row", price: "$45-55" },
-            { id: 36, name: "Nashville Food Tour", date: "2026-03-01", venue: "Downtown Nashville", category: "tour", description: "Walking tour with 5 restaurant stops", price: "$75-95" },
-            { id: 37, name: "Nashville Pedal Tavern", date: "2026-03-01", venue: "Broadway", category: "tour", description: "BYOB pedal-powered pub crawl on Broadway", price: "$35-50/person" },
-            { id: 38, name: "Double Decker Bus Tour", date: "2026-03-01", venue: "Downtown Nashville", category: "tour", description: "See Nashville landmarks from open-air bus", price: "$40-55" },
-            { id: 39, name: "Segway Tour", date: "2026-03-01", venue: "Downtown Nashville", category: "tour", description: "5-mile tour past major sights", price: "$65-85" },
-            { id: 40, name: "Jack Daniel's Distillery Day Trip", date: "2026-03-01", venue: "Lynchburg, TN", category: "tour", description: "Tour the famous whiskey distillery (1.5 hrs from Nashville)", price: "$20-50" },
+            { id: 28, name: "Old Town Trolley Tour", date: "2026-12-29", venue: "Downtown Nashville", category: "tour", description: "Hop-on hop-off tour with 13 stops including Music Row", price: "$45-55" },
+            { id: 29, name: "Nashville Food Tour", date: "2026-12-29", venue: "Downtown Nashville", category: "tour", description: "Walking tour with 5 restaurant stops", price: "$75-95" },
+            { id: 30, name: "Double Decker Bus Tour", date: "2026-12-29", venue: "Downtown Nashville", category: "tour", description: "See Nashville landmarks from open-air bus", price: "$40-55" },
+            { id: 31, name: "Segway Tour", date: "2026-12-29", venue: "Downtown Nashville", category: "tour", description: "5-mile tour past major sights", price: "$65-85" },
 
             // NIGHTLIFE / HONKY TONKS
-            { id: 41, name: "Tootsie's Orchid Lounge", date: "2026-03-01", venue: "422 Broadway", category: "nightlife", description: "Legendary honky tonk since 1960, 3 floors of live music", price: "Free entry" },
-            { id: 42, name: "Robert's Western World", date: "2026-03-01", venue: "416 Broadway", category: "nightlife", description: "Traditional country music, famous $6 Recession Special", price: "Free entry" },
-            { id: 43, name: "Ole Red (Blake Shelton's)", date: "2026-03-01", venue: "300 Broadway", category: "nightlife", description: "Blake Shelton's 4-story bar with rooftop", price: "Free entry" },
-            { id: 44, name: "Jason Aldean's Kitchen + Rooftop", date: "2026-03-01", venue: "307 Broadway", category: "nightlife", description: "4-story venue with great food and memorabilia", price: "Free entry" },
-            { id: 45, name: "Dierks Bentley's Whiskey Row", date: "2026-03-01", venue: "400 Broadway", category: "nightlife", description: "Nashville's tallest rooftop bar", price: "Free entry" },
-            { id: 46, name: "The Station Inn", date: "2026-03-01", venue: "402 12th Ave S", category: "nightlife", description: "World-famous bluegrass venue", price: "$15-25" },
-            { id: 47, name: "Bluebird Cafe", date: "2026-03-01", venue: "4104 Hillsboro Pike", category: "nightlife", description: "Intimate songwriter performances, reservations required", price: "$10-20" },
-            { id: 48, name: "Honky Tonk Central", date: "2026-03-01", venue: "309 Broadway", category: "nightlife", description: "3 floors of live country music", price: "Free entry" },
-            { id: 49, name: "Chief's on Broadway (Eric Church)", date: "2026-03-01", venue: "200 Broadway", category: "nightlife", description: "6-story venue with dueling pianos and BBQ", price: "Free entry" },
-            { id: 50, name: "The 5 Spot", date: "2026-03-01", venue: "1006 Forrest Ave", category: "nightlife", description: "East Nashville venue, Motown Mondays", price: "$5-15" }
+            { id: 32, name: "Tootsie's Orchid Lounge", date: "2026-12-29", venue: "422 Broadway", category: "nightlife", description: "Legendary honky tonk since 1960, 3 floors of live music", price: "Free entry" },
+            { id: 33, name: "Robert's Western World", date: "2026-12-29", venue: "416 Broadway", category: "nightlife", description: "Traditional country music, famous $6 Recession Special", price: "Free entry" },
+            { id: 34, name: "Ole Red (Blake Shelton's)", date: "2026-12-29", venue: "300 Broadway", category: "nightlife", description: "Blake Shelton's 4-story bar with rooftop", price: "Free entry" },
+            { id: 35, name: "Jason Aldean's Kitchen + Rooftop", date: "2026-12-29", venue: "307 Broadway", category: "nightlife", description: "4-story venue with great food and memorabilia", price: "Free entry" },
+            { id: 36, name: "Dierks Bentley's Whiskey Row", date: "2026-12-29", venue: "400 Broadway", category: "nightlife", description: "Nashville's tallest rooftop bar", price: "Free entry" },
+            { id: 37, name: "The Station Inn", date: "2026-12-29", venue: "402 12th Ave S", category: "nightlife", description: "World-famous bluegrass venue", price: "$15-25" },
+            { id: 38, name: "Bluebird Cafe", date: "2026-12-29", venue: "4104 Hillsboro Pike", category: "nightlife", description: "Intimate songwriter performances, reservations recommended", price: "$10-25" },
+            { id: 39, name: "Honky Tonk Central", date: "2026-12-29", venue: "309 Broadway", category: "nightlife", description: "3 floors of live country music", price: "Free entry" },
+            { id: 40, name: "Chief's on Broadway (Eric Church)", date: "2026-12-29", venue: "200 Broadway", category: "nightlife", description: "6-story venue with dueling pianos and BBQ", price: "Free entry" }
         ];
 
         let itinerary = [];
@@ -211,7 +214,9 @@
                     attraction: '🏛️',
                     food: '🍗',
                     tour: '🚌',
-                    nightlife: '🎤'
+                    nightlife: '🎤',
+                    holiday: '🎄',
+                    family: '👨‍👩‍👧‍👦'
                 };
                 const categoryColors = {
                     concert: 'bg-purple-100 text-purple-700',
@@ -219,7 +224,9 @@
                     attraction: 'bg-blue-100 text-blue-700',
                     food: 'bg-orange-100 text-orange-700',
                     tour: 'bg-teal-100 text-teal-700',
-                    nightlife: 'bg-pink-100 text-pink-700'
+                    nightlife: 'bg-pink-100 text-pink-700',
+                    holiday: 'bg-red-100 text-red-700',
+                    family: 'bg-yellow-100 text-yellow-800'
                 };
 
                 return `
@@ -227,7 +234,7 @@
                          onclick="toggleItem(${event.id})">
                         <div class="p-5">
                             <div class="flex justify-between items-start mb-3">
-                                <span class="text-2xl">${categoryIcons[event.category]}</span>
+                                <span class="text-2xl">${categoryIcons[event.category] || '📍'}</span>
                                 ${isSelected ? '<span class="text-nashville-gold">✓ Added</span>' : ''}
                             </div>
                             <h3 class="font-semibold text-gray-800 mb-2 line-clamp-2">${event.name}</h3>
@@ -237,7 +244,7 @@
                                 <p class="text-gray-600">📅 ${formatDate(event.date)}</p>
                                 <p class="font-medium text-nashville-navy">💰 ${event.price}</p>
                             </div>
-                            <span class="inline-block mt-3 px-3 py-1 rounded-full text-xs font-medium ${categoryColors[event.category]}">
+                            <span class="inline-block mt-3 px-3 py-1 rounded-full text-xs font-medium ${categoryColors[event.category] || 'bg-gray-100 text-gray-700'}">
                                 ${event.category.charAt(0).toUpperCase() + event.category.slice(1)}
                             </span>
                         </div>
@@ -339,7 +346,7 @@
             }, {});
             
             let html = '<div class="space-y-4">';
-            html += '<h4 class="font-bold text-lg text-nashville-navy">🎸 Nashville Trip - March 2026</h4>';
+            html += '<h4 class="font-bold text-lg text-nashville-navy">🎸 Nashville Day - December 29, 2026</h4>';
             
             Object.entries(grouped).forEach(([date, items]) => {
                 html += `<div class="border-l-4 border-nashville-gold pl-4">`;
@@ -369,7 +376,7 @@
 
         function copyToClipboard() {
             const sortedItinerary = [...itinerary].sort((a, b) => new Date(a.date) - new Date(b.date));
-            let text = '🎸 NASHVILLE TRIP - MARCH 2026\n\n';
+            let text = '🎸 NASHVILLE DAY - DECEMBER 29, 2026\n\n';
             
             const grouped = sortedItinerary.reduce((acc, item) => {
                 const date = item.date;
@@ -394,8 +401,8 @@
 
         function downloadItinerary() {
             const sortedItinerary = [...itinerary].sort((a, b) => new Date(a.date) - new Date(b.date));
-            let text = '🎸 NASHVILLE TRIP - MARCH 2026\n';
-            text += '================================\n\n';
+            let text = '🎸 NASHVILLE DAY - DECEMBER 29, 2026\n';
+            text += '====================================\n\n';
             
             const grouped = sortedItinerary.reduce((acc, item) => {
                 const date = item.date;
@@ -420,7 +427,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'nashville-itinerary-march-2026.txt';
+            a.download = 'nashville-itinerary-december-29-2026.txt';
             a.click();
             URL.revokeObjectURL(url);
         }
@@ -436,11 +443,11 @@
         }
 
         function saveItinerary() {
-            localStorage.setItem('nashville-itinerary', JSON.stringify(itinerary));
+            localStorage.setItem('nashville-itinerary-dec29', JSON.stringify(itinerary));
         }
 
         function loadItinerary() {
-            const saved = localStorage.getItem('nashville-itinerary');
+            const saved = localStorage.getItem('nashville-itinerary-dec29');
             if (saved) {
                 itinerary = JSON.parse(saved);
                 renderItinerary();
@@ -464,14 +471,16 @@
                 attraction: '🏛️',
                 food: '🍗',
                 tour: '🚌',
-                nightlife: '🎤'
+                nightlife: '🎤',
+                holiday: '🎄',
+                family: '👨‍👩‍👧‍👦'
             };
             
             let printContent = `
                 <!DOCTYPE html>
                 <html>
                 <head>
-                    <title>Nashville Itinerary - March 2026</title>
+                    <title>Nashville Itinerary - December 29, 2026</title>
                     <style>
                         * { margin: 0; padding: 0; box-sizing: border-box; }
                         body { 
@@ -583,16 +592,16 @@
                 <body>
                     <div class="header">
                         <h1>🎸 Nashville Itinerary</h1>
-                        <p>March 2026 • Music City Trip Planner</p>
+                        <p>December 29, 2026 • Music City Day Planner</p>
                     </div>
                     
                     <div class="summary">
-                        <h3>Trip Summary</h3>
+                        <h3>Day Summary</h3>
                         <div class="summary-stats">
                             <span>📋 <strong>${itinerary.length}</strong> activities planned</span>
-                            <span>📅 <strong>${Object.keys(grouped).length}</strong> days</span>
+                            <span>📅 <strong>${Object.keys(grouped).length}</strong> day(s)</span>
                             <span>🎵 <strong>${itinerary.filter(i => i.category === 'concert').length}</strong> concerts</span>
-                            <span>🏛️ <strong>${itinerary.filter(i => i.category === 'attraction').length}</strong> attractions</span>
+                            <span>🎄 <strong>${itinerary.filter(i => i.category === 'holiday').length}</strong> holiday</span>
                         </div>
                     </div>
             `;
@@ -607,7 +616,7 @@
                 items.forEach(item => {
                     printContent += `
                         <div class="event-item">
-                            <div class="event-name">${categoryIcons[item.category]} ${item.name}</div>
+                            <div class="event-name">${categoryIcons[item.category] || '📍'} ${item.name}</div>
                             <div class="event-details">
                                 <span>📍 ${item.venue}</span>
                                 <span>💰 ${item.price}</span>
@@ -653,7 +662,7 @@
     <!-- Footer -->
     <footer class="bg-gray-800 text-gray-300 py-8 mt-12">
         <div class="max-w-6xl mx-auto px-4 text-center">
-            <p class="mb-2">🎸 Nashville Itinerary Builder - March 2026</p>
+            <p class="mb-2">🎸 Nashville Itinerary Builder - December 29, 2026</p>
             <p class="text-sm text-gray-500">Events and prices are subject to change. Verify details before booking.</p>
         </div>
     </footer>
